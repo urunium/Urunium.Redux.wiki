@@ -29,6 +29,8 @@ Reducer returns resulting state after applying the action. Following is the defi
         TState Apply(TState previousState, object action);
     }
 ```
+*Note: A reducer should return previousState as it is if given actions isn't supported.*
+
 ## Store
 Store has 3 main responsibilities:
 
@@ -204,3 +206,6 @@ switch (action)
 }
 ```
 As in any implementation of redux it is advisable to make actions and state immutable. State in store shouldn't be mutated by actions, but rather replaced by new state.
+
+*Note: In application development scenario, one should take dependency on IStore interface rather than concrete store implementation. This helps in unit testing as well as tweaking store as per requirement.*
+
