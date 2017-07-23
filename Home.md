@@ -191,7 +191,7 @@ To get notified about change in store we can subscribe to `StateChanged` event f
             Assert.AreEqual(4, states[2]);
         }
 ```
-Few points to be noted. Action can be any object including primitive types like string.
+Few points to be noted. Even when handling StateChanged event, the latest state is retrieved from store itself, nothing is supplied in eventargs. `sender` argument can be converted to `IStore` to get the state. Action can be any object including primitive types like string e.g.:
 
 ```c#
 switch (action)
